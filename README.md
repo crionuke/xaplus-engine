@@ -12,8 +12,9 @@ failure.
 
 - **Local** transactions on one resource manager, **distributed** transactions on two or more resource managers, and
   **global** transactions across application programs.
-- Plain Java API: `begin()` or `join(xid)`, `enlistJdbc()`, `enlistJms()`, `enlistXAPlus()`, then `commit()` or
-  `rollback()`. The result comes back as a future.
+- Plain Java API: build the engine with `new XAPlus(...).construct()`, call `setTLogDataSource()` and `register()`
+  each XA data source, JMS connection factory or XA+ factory. Then `begin()` or `join(xid)`, `enlistJdbc()`,
+  `enlistJms()`, `enlistXAPlus()`, and `commit()` or `rollback()`. The result comes back as a future.
 - Transaction log in a PostgreSQL table (`src/main/resources/tlog.sql`). The superior writes the commit or rollback
   decision before phase two.
 - Recovery on a timer or on request: the engine reads in-doubt branches with `XAResource.recover()`, finds the
@@ -40,7 +41,8 @@ failure.
 
 ## Stack
 
-Java 8 (source and target level), Maven, JTA (`javax.transaction`), JDBC and JMS 2.0 XA APIs, SLF4J.
+Java 8 (source and target level; the build needs JDK 9 or later for javadoc), Maven, JTA (`javax.transaction`),
+JDBC and JMS 2.0 XA APIs, SLF4J.
 Tests: JUnit 4, Mockito, Logback, PostgreSQL 13 in Docker with `max_prepared_transactions` enabled.
 
 ## Build and test
@@ -50,8 +52,9 @@ mvn package                       # builds the jar, the sources jar and the java
 cd src/test/env && ./up.sh        # starts 3 PostgreSQL containers: tlog, pg1, pg2 (uses docker-compose)
 ```
 
-The tests are in three folders: `src/test/unit-test` (54 tests, no database), `src/test/integration-test` and
-`src/test/scenario-test` (19 tests: local, distributed and global commit, rollback and failure cases). The
+The tests are in three folders: `src/test/unit-test` (54 tests, no database), `src/test/integration-test` (8 tests
+on the tlog, recovery and branch operations) and `src/test/scenario-test` (11 tests: local, distributed and global
+commit, rollback and failure cases). The
 `pom.xml` does not add these folders as test sources, so `mvn test` runs no tests. Run them from the IDE.
 
 ## License
