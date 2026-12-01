@@ -1,3 +1,24 @@
+/*
+ * Copyright (C) 2006-2013 Bitronix Software (http://www.bitronix.be)
+ * Copyright (C) 2020-2021 Kirill Byvshev
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *
+ * Modified by Kirill Byvshev in 2020-2021: this file is derived from
+ * bitronix.tm.BitronixXid of Bitronix Transaction Manager (BTM),
+ * https://github.com/bitronix/btm/blob/master/btm/src/main/java/bitronix/tm/BitronixXid.java
+ * The class, the package and the API are changed for XAPlus.
+ */
 package org.xaplus.engine;
 
 /**

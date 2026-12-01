@@ -176,7 +176,9 @@ class XAPlusService extends Bolt implements
         }
         XAPlusXid xid = event.getXid();
         XAPlusRecoveredResource recoveredResource = event.getResource();
-        // Basesed on https://github.com/bitronix/btm/blob/master/btm/src/main/java/bitronix/tm/recovery/RecoveryHelper.java
+        // Based on bitronix.tm.recovery.RecoveryHelper of Bitronix Transaction Manager (BTM),
+        // Copyright (C) 2006-2013 Bitronix Software, Apache License 2.0:
+        // https://github.com/bitronix/btm/blob/master/btm/src/main/java/bitronix/tm/recovery/RecoveryHelper.java
         boolean success = true;
         try {
             if (logger.isTraceEnabled()) {
@@ -226,7 +228,9 @@ class XAPlusService extends Bolt implements
         }
         XAPlusXid xid = event.getXid();
         XAPlusRecoveredResource recoveredResource = event.getResource();
-        // Basesed on https://github.com/bitronix/btm/blob/master/btm/src/main/java/bitronix/tm/recovery/RecoveryHelper.java
+        // Based on bitronix.tm.recovery.RecoveryHelper of Bitronix Transaction Manager (BTM),
+        // Copyright (C) 2006-2013 Bitronix Software, Apache License 2.0:
+        // https://github.com/bitronix/btm/blob/master/btm/src/main/java/bitronix/tm/recovery/RecoveryHelper.java
         boolean success = true;
         try {
             if (logger.isTraceEnabled()) {
