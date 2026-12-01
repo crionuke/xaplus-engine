@@ -64,7 +64,7 @@ folders.
 [MIT](LICENSE), except the third-party code below.
 
 `XAPlusXid`, `XAPlusUid` and `XAPlusConstantsDecoder` are derived from [Bitronix Transaction
-Manager](https://github.com/bitronix/btm) (Copyright (C) 2006-2013 Bitronix Software) and stay under the [Apache
-License 2.0](licenses/LICENSE-bitronix-btm.txt). The two recovery error handling blocks in `XAPlusService` are based on BTM
-`RecoveryHelper`, stay under the same license and are marked in the code. The main and sources jars carry both
-licenses in `META-INF`.
+Manager](https://github.com/bitronix/btm) (Copyright (C) 2006-2013 Bitronix Software) and stay under the [Apache License
+2.0](licenses/LICENSE-bitronix-btm.txt). The two recovery error handling blocks in `XAPlusService` are based on BTM
+`RecoveryHelper`, stay under the same license and are marked in the code. The main and sources jars carry both licenses
+in `META-INF`.
