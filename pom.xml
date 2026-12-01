@@ -86,6 +86,19 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <resource>
+                <directory>${project.basedir}</directory>
+                <targetPath>META-INF</targetPath>
+                <includes>
+                    <include>LICENSE</include>
+                    <include>licenses/*</include>
+                </includes>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
@@ -154,7 +167,6 @@
 
     <profiles>
         <profile>
-            <!-- needs the PostgreSQL containers of src/test/env/up.sh -->
             <id>db-tests</id>
             <build>
                 <plugins>
