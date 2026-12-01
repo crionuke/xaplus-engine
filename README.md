@@ -48,15 +48,22 @@ Tests: JUnit 4, Mockito, Logback, PostgreSQL 13 in Docker with `max_prepared_tra
 ## Build and test
 
 ```bash
-mvn package                       # builds the jar, the sources jar and the javadoc jar
-cd src/test/env && ./up.sh        # starts 3 PostgreSQL containers: tlog, pg1, pg2 (uses docker-compose)
+mvn package                       # runs the unit tests, builds the jar, the sources jar and the javadoc jar
+(cd src/test/env && ./up.sh)      # starts 3 PostgreSQL containers: tlog, pg1, pg2 (uses docker-compose)
+mvn test -Pdb-tests               # runs the unit, integration and scenario tests (needs the containers)
+(cd src/test/env && ./down.sh)    # stops and removes the containers
 ```
 
 The tests are in three folders: `src/test/unit-test` (54 tests, no database), `src/test/integration-test` (8 tests
 on the tlog, recovery and branch operations) and `src/test/scenario-test` (11 tests: local, distributed and global
-commit, rollback and failure cases). The
-`pom.xml` does not add these folders as test sources, so `mvn test` runs no tests. Run them from the IDE.
+commit, rollback and failure cases). `mvn test` runs the unit tests. The `db-tests` profile adds the other two
+folders.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except the third-party code below.
+
+`XAPlusXid`, `XAPlusUid` and `XAPlusConstantsDecoder` are derived from [Bitronix Transaction
+Manager](https://github.com/bitronix/btm) (Copyright (C) 2006-2013 Bitronix Software) and stay under the [Apache
+License 2.0](licenses/LICENSE-bitronix-btm.txt). The recovery error handling in `XAPlusService` is based on BTM
+`RecoveryHelper`.
